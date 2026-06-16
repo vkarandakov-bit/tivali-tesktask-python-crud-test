@@ -9,7 +9,6 @@ class TestPosts:
 
     def test_get_post(self, api_session, base_url, post_id):
         """Тест получения существующего поста (GET)."""
-        post_id = 1
         response = api_session.get(f"{base_url}/posts/{post_id}", timeout=10)
 
         assert response.status_code == 200, f"Ожидался статус-код 200 OK, получен {response.status_code}"
