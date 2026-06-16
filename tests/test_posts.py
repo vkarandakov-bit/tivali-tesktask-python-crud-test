@@ -16,7 +16,7 @@ class TestPosts:
         data = response.json()
         expected_keys = {"userId", "id", "title", "body"}
         assert expected_keys.issubset(data.keys()), \
-            "Структура JSON-ответа не соответствует, нет ключей или другие ключи:{data.keys()}"
+            f"Структура JSON-ответа не соответствует, нет ключей или другие ключи:{data.keys()}"
 
         assert data["id"] == post_id, f"ID содержимое данных не соответствует:{data["id"]} не равно {post_id} "
 
@@ -38,8 +38,8 @@ class TestPosts:
         data = response.json()
 
         assert "id" in data
-        assert data["title"] == title, f"Заголовок не соответствует, постили {title}, записан {data["title"]}"
-        assert data["body"] == body, f"Содержание не соответствует ,постили {body}, записан {data["body"]}"
+        assert data["title"] == title, f"Заголовок не соответствует, постили {title}, записан {data['title']}"
+        assert data["body"] == body, f"Содержание не соответствует ,постили {body}, записан {data['body']}"
 
 
     @pytest.mark.parametrize("post_id, new_title, new_body", [
@@ -59,8 +59,8 @@ class TestPosts:
 
         assert response.status_code == 200,f"Ожидался статус-код 200 OK, получен {response.status_code}"
         data = response.json()
-        assert data["title"] == new_title,f"Заголовок не соответствует, постили {new_title}, записан {data["title"]}"
-        assert data["body"] == new_body, f"Содержание не соответствует ,постили {new_body}, записан {data["body"]}"
+        assert data["title"] == new_title,f"Заголовок не соответствует, постили {new_title}, записан {data['title']}"
+        assert data["body"] == new_body, f"Содержание не соответствует ,постили {new_body}, записан {data['body']}"
 
 
     def test_delete_post(self, api_session, base_url):
